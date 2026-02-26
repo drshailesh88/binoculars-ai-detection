@@ -1,0 +1,21 @@
+# Binoculars: Zero-Shot Detection of LLM-Generated Text
+# Based on https://github.com/ahans30/Binoculars (ICML 2024)
+# Deploys Falcon-7B (observer) + Falcon-7B-instruct (performer) for AI detection
+
+build:
+  gpu: true
+  cuda: "12.1"
+  python_version: "3.11"
+  python_packages:
+    - "torch==2.2.1"
+    - "transformers==4.38.2"
+    - "numpy==1.26.4"
+    - "accelerate==0.27.2"
+    - "einops==0.7.0"
+  run:
+    # Pre-download both Falcon-7B models during build so cold starts are fast
+    - pip install huggingface_hub
+    - python -c "from huggingface_hub import snapshot_download; snapshot_download('tiiuae/falcon-7b', cache_dir='/src/model_cache')"
+    - python -c "from huggingface_hub import snapshot_download; snapshot_download('tiiuae/falcon-7b-instruct', cache_dir='/src/model_cache')"
+
+predict: "predict.py:BinocularsPredictor"

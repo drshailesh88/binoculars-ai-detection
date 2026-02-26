@@ -6,12 +6,7 @@ build:
   gpu: true
   cuda: "12.1"
   python_version: "3.11"
-  python_packages:
-    - "torch==2.2.1"
-    - "transformers==4.38.2"
-    - "numpy==1.26.4"
-    - "accelerate==0.27.2"
-    - "einops==0.7.0"
+  python_requirements: "requirements.txt"
   run:
     # Pre-download both Falcon-7B models during build so cold starts are fast
     - pip install huggingface_hub
